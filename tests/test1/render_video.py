@@ -1,7 +1,7 @@
 import argparse, http.server, mimetypes, os, subprocess, sys, threading, urllib.parse
 
 APP_DIR = "/mnt/c/03_Projects/youtube/tests/test1/app"
-OUT_MP4 = "/mnt/c/03_Projects/youtube/tests/test1/neck_v1.mp4"
+OUT_MP4 = "/mnt/c/03_Projects/youtube/tests/test1/neck_v2.mp4"
 AUDIO_WAV = "/mnt/c/03_Projects/youtube/tests/test1/audio/mixed_audio.wav"
 FRAMES_DIR = "/mnt/c/03_Projects/youtube/tests/test1/frames"
 PREVIEW_DIR = "/mnt/c/03_Projects/youtube/tests/test1/preview_frames"

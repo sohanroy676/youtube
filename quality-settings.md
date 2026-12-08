@@ -23,6 +23,11 @@ These production defaults were locked after `neck_v1` review and should be appli
 - **Comedic Beats:** Hold ~`0.8s–1.0s` after big visual punchlines (e.g., neck shooting off-frame) before hard-cutting.
 - **Captions:** Word-synced `#FFD82B` bold sans-serif (`~7.8%` of frame width) with thick black outer stroke (`~1.6%` width) and `70ms` pop-in scale (`1.14 -> 1.0`) at `Y = 74%`.
 
-## 5. Narration & Audio
-- **Multi-Voice Differentiation:** Use distinct voices/registers for quoted characters (e.g., Mayor, Bully, Classmates) versus the Narrator/MC.
-- **Energetic Intonation & BGM:** High-energy, expressive pacing modeled on `references/audio/ref1.mp3` and `ref4.mp3` with clause-level modulation, micro-pauses, ducked background music (`assets/`), and beat-locked cartoon SFX.
+## 5. Narration & Audio (`v2` Locked Settings)
+- **Neural TTS Engine:** Use Microsoft Edge Neural TTS (`Sec-MS-GEC v2`) instead of Windows SAPI for human-like pacing and inflection (`tests/test1/build_tts_neural.py`).
+- **Multi-Voice Differentiation:**
+  - **Narrator / MC:** `en-US-AndrewNeural` (bright youthful energetic register, base `+28Hz` to `+46Hz`, rate `+14%`–`+22%`) with clause-level pauses (`In this town,`, `Say it a lot!`, `Me?`, `I said... NO!`).
+  - **Mayor:** `en-US-ChristopherNeural` (`+2Hz`, rate `+12%`) — authoritative adult, natural pitch (never overly deep).
+  - **Bully:** `en-US-SteffanNeural` (`+0Hz`, rate `+12%`) — tough teen register (never monster-low).
+  - **Classmates:** `en-US-BrianNeural` (`+18Hz`) and `en-US-GuyNeural` (`+16Hz`).
+- **Background Music:** Slice and loudnorm (`I=-16:TP=-2`) the reference track in `assets/` (`In this town roblox background music _128k.mp3`), ducking cleanly under narration (`0.13`, lifting to `0.17` on pauses/montage, dropping to `0.02` right before `"NO!"`), plus beat-locked cartoon SFX.

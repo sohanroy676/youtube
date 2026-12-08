@@ -109,17 +109,17 @@ export function applyTimelineAtTime(t, { scene, camera, dirLight, sets, cast, pr
     camPos.set(0, 1.85, lerp(7.9, 7.4, u));
     camTarget.set(0, 1.80, 4.0);
   } else if (t < 9.45) {
-    // Shot 07: Teacher in Classroom - FULL "ROOM? NO" chalkboard cleanly visible!
+    // Shot 07: Teacher in Classroom - bring Teacher completely into frame!
     setName = "classroom";
     fov = 52;
     if (t < 8.95) {
-      show(cast.teacher, 2.8, 0, -2.2, -0.35, 6.8, "stern_glare", "idle");
+      show(cast.teacher, 1.95, 0, -2.0, -0.35, 5.2, "stern_glare", "idle");
     } else {
       const walkU = (t - 8.95) / 0.50;
-      show(cast.teacher, lerp(2.8, 4.2, walkU), 0, lerp(-2.2, 0.2, walkU), Math.PI * 0.25, 6.2, "stern_glare", "walk");
+      show(cast.teacher, lerp(1.95, 3.5, walkU), 0, lerp(-2.0, 0.2, walkU), Math.PI * 0.25, 5.0, "stern_glare", "walk");
     }
-    camPos.set(-1.6, 4.2, 9.0);
-    camTarget.set(-0.3, 3.6, -2.8);
+    camPos.set(-0.7, 3.85, 9.2);
+    camTarget.set(0.65, 3.55, -2.3);
   } else if (t < 10.75) {
     // Shot 08: Teacher Ducking Through Doorway
     setName = "classroom";
