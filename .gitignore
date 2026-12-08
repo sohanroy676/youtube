@@ -43,6 +43,12 @@ temp/
 *.avi
 *.mkv
 *.webm
+*.wav
+*.mp3
+tests/*/frames/
+tests/*/preview_frames/
+tests/*/audio/
+edge_prof*/
 
 # Testing
 playwright-report/
