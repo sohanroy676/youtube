@@ -31,6 +31,7 @@ export function applyTimelineAtTime(t, { scene, camera, dirLight, sets, cast, pr
   props.blueBird.root.visible = false;
   sets.townSet.crowdGroup.visible = false;
   sets.factoryInteriorSet.cashGroup.visible = false;
+  sets.factoryInteriorSet.setShrinkerActive(t, 0);
   sets.mansionInteriorSet.setHatchBurst(0);
 
   let setName = "town";
@@ -194,30 +195,30 @@ export function applyTimelineAtTime(t, { scene, camera, dirLight, sets, cast, pr
     const headY = 0.14 + 1.68 + 42.0 + 0.25;
     camPos.set(0.35, headY + 0.12, -6.55);
     camTarget.set(0, headY + 0.05, -10);
-  } else if (t < 21.65) {
-    // Shot 15a: Protagonist Backstory CU ("Me? 13 years...")
+  } else if (t < 21.25) {
+    // Shot 15a: Protagonist Backstory CU ("Me?")
     setName = "town";
     fov = 40;
-    const expr = t < 21.10 ? "smug" : "happy";
-    show(cast.hero, 0, 0.14, 4.0, 0, 0.14, expr, "crossed_arms");
+    show(cast.hero, 0, 0.14, 4.0, 0, 0.14, "smug", "crossed_arms");
     camPos.set(0.15, 1.82, 7.1);
     camTarget.set(0, 1.75, 4.0);
-  } else if (t < 23.05) {
-    // Shot 15b: Hero Celebratory Arms Up ("...not one no!") - happy face + wide enough for raised arms
+  } else if (t < 23.10) {
+    // Shot 15b: Hero Celebratory Arms Up ("Thirteen years, not one no!")
     setName = "town";
     fov = 46;
-    show(cast.hero, 0, 0.14, 4.0, 0, 0.14, "happy", "arms_up");
+    const hop = Math.abs(Math.sin(t * 9.0)) * 0.12;
+    show(cast.hero, 0, 0.14 + hop, 4.0, 0, 0.14, "happy", "arms_up");
     camPos.set(0.25, 1.35, 7.8);
     camTarget.set(0, 1.75, 4.0);
-  } else if (t < 25.75) {
+  } else if (t < 26.20) {
     // Shot 16: Favor Montage ("Can I copy your homework? Yes! Can I have your fries? Yes!")
     setName = "town";
     fov = 52;
-    const heroYes = (t >= 23.90 && t < 24.42) || t >= 25.20;
+    const heroYes = (t >= 24.15 && t < 24.72) || t >= 25.64;
     show(cast.hero, 0, 0.14, -10, 0, 0.14, heroYes ? "happy" : "grin_wide", heroYes ? "wave" : "idle");
-    show(cast.orange_guy, -1.3, 0.14, -9.6, 0.72, 0.65, t < 23.95 ? "curious_wide" : "happy", "offer_right");
-    show(cast.green_guy, 1.3, 0.14, -9.6, -0.72, 0.85, t >= 24.42 && t < 25.24 ? "curious_wide" : "unimpressed_clench", "offer_right");
-    if (t < 24.42) {
+    show(cast.orange_guy, -1.3, 0.14, -9.6, 0.72, 0.65, t < 24.15 ? "curious_wide" : "happy", "offer_right");
+    show(cast.green_guy, 1.3, 0.14, -9.6, -0.72, 0.85, t >= 24.72 && t < 25.64 ? "curious_wide" : "unimpressed_clench", "offer_right");
+    if (t < 24.72) {
       props.notebook.visible = true;
       cast.orange_guy.rightHandAnchor.add(props.notebook);
     } else {
@@ -226,175 +227,191 @@ export function applyTimelineAtTime(t, { scene, camera, dirLight, sets, cast, pr
     }
     camPos.set(0, 1.9, -3.4);
     camTarget.set(0, 1.78, -9.8);
-  } else if (t < 27.95) {
+  } else if (t < 28.70) {
     // Shot 17a: Mayor asks Hero ("Can you clean the old factory?" -> "the mayor said")
     setName = "town";
     fov = 40;
-    const expr = t < 27.10 ? "curious_wide" : "stern_clench";
+    const expr = t < 27.72 ? "curious_wide" : "stern_clench";
     show(cast.mayor, 0, 0.14, -10, -0.1, 42.0, expr);
     const headY = 0.14 + 1.68 + 42.0 + 0.25;
     camPos.set(0.3, headY + 0.1, -6.55);
     camTarget.set(0, headY, -10);
-  } else if (t < 28.65) {
-    // Shot 17b: Extreme low-angle looking up Mayor's neck
+  } else if (t < 29.60) {
+    // Shot 17b: Extreme low-angle looking up Mayor's neck -> "Yes!"
     setName = "town";
     fov = 48;
     show(cast.mayor, 0, 0.14, -10, 0, 42.0, "curious_wide");
     camPos.set(0, 1.5, -2.5);
     camTarget.set(0, 18.0, -10);
-  } else if (t < 29.50) {
-    // Shot 17c: Hero replies "Yes, I said." (super happy!)
+  } else if (t < 30.70) {
+    // Shot 17c: Hero replies "I said." (euphoric happy!)
     setName = "town";
     fov = 38;
     show(cast.hero, 0, 0.14, 4.0, 0, 0.14, "euphoric_happy", "idle");
     camPos.set(-0.2, 1.82, 6.8);
     camTarget.set(0, 1.78, 4.0);
-  } else if (t < 30.65) {
+  } else if (t < 31.95) {
     // Shot 18a: Hero walks up to Old Factory with giant gold key
     setName = "factoryExterior";
     fov = 46;
-    const u = clamp01((t - 29.50) / 1.15);
+    const u = clamp01((t - 30.70) / 1.25);
     show(cast.hero, 0, 0, lerp(5.0, 1.4, u), Math.PI, 0.14, "happy", "walk");
     props.key.visible = true;
     cast.hero.rightHandAnchor.add(props.key);
     props.key.rotation.set(0, Math.PI / 2, 0);
     camPos.set(2.0, 2.35, 8.2);
     camTarget.set(0, 2.2, 0);
-  } else if (t < 32.30) {
+  } else if (t < 33.40) {
     // Shot 18b: Key into Gold Padlock Insert
     setName = "factoryExterior";
     fov = 42;
     show(cast.hero, 0.59, 0, 1.35, Math.PI, 0.14, "smug", "offer_right");
     props.key.visible = true;
     cast.hero.rightHandAnchor.add(props.key);
-    const twist = t >= 31.1 ? Math.sin(clamp01((t - 31.1) / 0.35) * Math.PI) * 0.65 : 0;
+    const twist = t >= 32.25 ? Math.sin(clamp01((t - 32.25) / 0.38) * Math.PI) * 0.65 : 0;
     props.key.rotation.set(twist, Math.PI / 2, 0);
-    sets.factoryExteriorSet.padlockGroup.rotation.z = t >= 31.3 ? 0.35 : 0;
+    sets.factoryExteriorSet.padlockGroup.rotation.z = t >= 32.45 ? 0.35 : 0;
     camPos.set(-1.15, 1.82, 2.35);
     camTarget.set(0.0, 1.65, 0.12);
-  } else if (t < 34.25) {
+  } else if (t < 35.60) {
     // Shot 19: Discovering the Neck Shrinker (gasp_o -> happy!)
     setName = "factoryInterior";
     fov = 48;
-    const expr = t < 33.45 ? "gasp_o" : "happy";
+    const expr = t < 34.65 ? "gasp_o" : "happy";
     show(cast.hero, -1.9, 0, 0.2, Math.PI * 0.72, 0.14, expr, "idle");
-    const u = easeOutCubic((t - 32.30) / 1.95);
+    const u = easeOutCubic((t - 33.40) / 2.20);
     camPos.set(lerp(1.6, 1.0, u), lerp(2.2, 2.35, u), lerp(7.2, 5.4, u));
     camTarget.set(-0.2, 2.55, -2.5);
-  } else if (t < 35.70) {
-    // Shot 20a: Star Guy shrinks inside Neck Shrinker!
+  } else if (t < 37.25) {
+    // Shot 20a: Star Guy shrinks inside glowing Neck Shrinker!
     setName = "factoryInterior";
     fov = 46;
-    const shrinkU = t < 34.65 ? 0 : easeInOutCubic((t - 34.65) / 0.35);
+    const shrinkU = t < 36.05 ? 0 : easeInOutCubic((t - 36.05) / 0.40);
+    const beamPower = t >= 35.85 && t <= 36.65 ? 1.0 : 0.0;
+    sets.factoryInteriorSet.setShrinkerActive(t, beamPower);
     const neck = lerp(6.2, 0.14, shrinkU);
-    const expr = t < 34.65 ? "unimpressed_clench" : t < 35.20 ? "shocked_o" : "happy";
+    const expr = t < 36.05 ? "unimpressed_clench" : t < 36.65 ? "shocked_o" : "happy";
     show(cast.star_guy, 0, 0, -2.5, 0, neck, expr, "idle");
     camPos.set(0.25, 2.25, 4.65);
     camTarget.set(0, 2.35, -2.5);
-  } else if (t < 37.40) {
+  } else if (t < 38.75) {
     // Shot 20b: Pricing Sign NECK SHRINK / $1000
     setName = "factoryInterior";
     fov = 46;
-    const u = easeOutCubic((t - 35.70) / 1.4);
+    const u = easeOutCubic((t - 37.25) / 1.5);
     camPos.set(4.3, lerp(2.85, 2.75, u), lerp(-0.6, -1.7, u));
     camTarget.set(4.3, lerp(2.8, 2.75, u), -8.7);
-  } else if (t < 39.20) {
+  } else if (t < 40.90) {
     // Shot 21a: Thousands lined up around the block
     setName = "town";
     sets.townSet.crowdGroup.visible = true;
+    sets.townSet.animateCrowd(t);
     fov = 48;
-    const u = clamp01((t - 37.40) / 1.8);
+    const u = clamp01((t - 38.75) / 2.15);
     camPos.set(0, 2.1, lerp(24.0, 12.0, u));
     camTarget.set(0, 2.6, -24.0);
-  } else if (t < 40.40) {
+  } else if (t < 41.95) {
     // Shot 21b: Extreme low-angle up at Mayor + crowd necks
     setName = "town";
     sets.townSet.crowdGroup.visible = true;
+    sets.townSet.animateCrowd(t);
     fov = 48;
     show(cast.mayor, 0, 0.14, -10, 0, 18.0, "stern_clench");
     camPos.set(0, 1.6, -7.2);
     camTarget.set(0, 16.0, -10);
-  } else if (t < 41.80) {
+  } else if (t < 43.60) {
     // Shot 21c: High-angle Bird's-Eye Establishing of Crowd Line
     setName = "town";
     sets.townSet.crowdGroup.visible = true;
+    sets.townSet.animateCrowd(t);
     fov = 50;
-    camPos.set(14, 24, 20);
+    const u = clamp01((t - 41.95) / 1.65);
+    camPos.set(lerp(15, 12, u), lerp(25, 22, u), lerp(22, 18, u));
     camTarget.set(0, 2.0, -14);
-  } else if (t < 42.90) {
+  } else if (t < 44.85) {
     // Shot 22a: Millionaire Cash Mountain (euphoric happy!)
     setName = "factoryInterior";
     sets.factoryInteriorSet.cashGroup.visible = true;
     sets.factoryInteriorSet.animateBills(t);
     fov = 46;
-    show(cast.hero, -4.2, 1.3, -2.0, 0.25, 0.14, "euphoric_happy", "arms_up");
+    const hop = Math.abs(Math.sin(t * 8.5)) * 0.14;
+    show(cast.hero, -4.2, 1.3 + hop, -2.0, 0.25, 0.14, "euphoric_happy", "arms_up");
     camPos.set(-2.5, 2.35, 3.4);
     camTarget.set(-4.2, 2.65, -2.0);
-  } else if (t < 44.60) {
+  } else if (t < 46.25) {
     // Shot 22b: Hero Excited Rich Close-Up (happy -> shocked_rich)
     setName = "factoryInterior";
     sets.factoryInteriorSet.cashGroup.visible = true;
     sets.factoryInteriorSet.animateBills(t);
     fov = 40;
-    const expr = t < 43.45 ? "euphoric_happy" : "shocked_rich";
+    const expr = t < 45.20 ? "euphoric_happy" : "shocked_rich";
     show(cast.hero, -4.2, 1.3, -2.0, 0.1, 0.14, expr, "arms_up");
     const vib = Math.sin(t * 45) * 0.012;
     camPos.set(-3.75 + vib, 3.05, 1.0);
     camTarget.set(-4.2, 3.0, -2.0);
-  } else if (t < 45.85) {
+  } else if (t < 47.88) {
     // Shot 23a: Mansion + 6 Sports Cars
     setName = "mansionExterior";
     fov = 52;
+    const u = clamp01((t - 46.25) / 1.63);
     show(cast.hero, 0, 0.1, 1.2, 0, 0.14, "euphoric_happy", "wave");
-    camPos.set(0, 5.0, 24.5);
+    camPos.set(lerp(-1.5, 1.5, u), 5.0, lerp(25.0, 23.0, u));
     camTarget.set(0, 3.2, -2.0);
-  } else if (t < 46.85) {
-    // Shot 23b: Helipad + Bubble Helicopter
+  } else if (t < 48.95) {
+    // Shot 23b: Helipad + Spinning Bubble Helicopter
     setName = "helipad";
     sets.helipadSet.animate(t);
     fov = 48;
-    camPos.set(7.8, 4.2, 8.8);
+    const u = clamp01((t - 47.88) / 1.07);
+    camPos.set(lerp(8.2, 7.2, u), 4.2, lerp(9.2, 8.2, u));
     camTarget.set(-0.6, 1.85, -1.0);
-  } else if (t < 48.55) {
+  } else if (t < 50.65) {
     // Shot 23c: Private Island
     setName = "island";
     fov = 52;
+    const u = clamp01((t - 48.95) / 1.70);
     show(cast.hero, 0, 0.6, 14.5, 0, 0.14, "euphoric_happy", "wave");
-    camPos.set(0, 18.5, 27.5);
+    camPos.set(lerp(-1.2, 0.8, u), lerp(19.0, 17.5, u), lerp(28.5, 26.5, u));
     camTarget.set(0, 1.2, 3.0);
-  } else if (t < 50.45) {
+  } else if (t < 52.65) {
     // Shot 24a: OTS from behind Hero as Bully struts in
     setName = "mansionInterior";
     fov = 48;
-    const u = clamp01((t - 48.55) / 1.9);
+    const u = clamp01((t - 50.65) / 2.0);
     show(cast.hero, 1.35, 0, 1.2, 0.25, 0.14, "gasp_o", "idle");
     show(cast.bully, -0.35, 0, lerp(8.2, 4.5, u), Math.PI, 0.14, "scowl_clench", "walk", 6.5);
     camPos.set(0.35, 2.0, -0.35);
     camTarget.set(-0.2, 1.62, 4.6);
-  } else if (t < 52.10) {
-    // Shot 24b: Bully Threat Tight CU (pulled back comfortably)
+  } else if (t < 54.25) {
+    // Shot 24b: Bully Threat Tight CU
     setName = "mansionInterior";
     fov = 40;
     show(cast.bully, 0, 0, 4.5, Math.PI, 0.14, "scowl_clench", "bully_threat");
     camPos.set(-0.35, 1.72, 1.75);
     camTarget.set(0, 1.68, 4.5);
-  } else if (t < 54.04) {
-    // Shot 25a: OTS from behind Bully looking at Hero ("Can I have all your money?")
+  } else if (t < 56.45) {
+    // Shot 25a: OTS from behind Bully looking at Hero ("Can I have all your money? ... he said.")
     setName = "mansionInterior";
     fov = 46;
     show(cast.bully, 1.15, 0, 3.5, Math.PI + 0.25, 0.14, "scowl_clench", "offer_right");
-    show(cast.hero, -0.55, 0, -2.5, 0.15, 0.14, "gasp_o", "idle");
+    show(cast.hero, -0.55, 0, -2.5, 0.15, 0.14, t < 55.65 ? "gasp_o" : "angry_defiant", "idle");
     camPos.set(2.05, 2.05, 5.15);
     camTarget.set(-0.45, 1.62, -2.5);
-  } else if (t < 55.26) {
-    // Shot 25b: Bully Tight CU tense push-in (pulled back cleanly)
+  } else if (t < 58.65) {
+    // Shot 25b: Suspense push-in before climax!
     setName = "mansionInterior";
     fov = 40;
-    show(cast.bully, 0.85, 0, 3.5, Math.PI + 0.12, 0.14, "scowl_clench", "bully_threat");
-    const u = easeOutCubic((t - 54.04) / 1.22);
-    camPos.set(0.25, 1.72, lerp(0.85, 1.35, u));
-    camTarget.set(0.85, 1.68, 3.5);
-  } else if (t < 56.25) {
+    const u = easeOutCubic((t - 56.45) / 2.20);
+    if (t < 57.65) {
+      show(cast.bully, 0.85, 0, 3.5, Math.PI + 0.12, 0.14, "scowl_clench", "bully_threat");
+      camPos.set(0.25, 1.72, lerp(0.85, 1.35, clamp01((t - 56.45) / 1.2)));
+      camTarget.set(0.85, 1.68, 3.5);
+    } else {
+      show(cast.hero, 0, 0, -2.5, 0, 0.14, "angry_defiant", "idle");
+      camPos.set(0.15, 1.82, lerp(0.85, 0.25, u));
+      camTarget.set(0, 1.78, -2.5);
+    }
+  } else if (t < 59.65) {
     // Shot 25c: Climax! First "NO!" launches neck straight through ceiling!
     setName = "mansionInterior";
     fov = 50;
@@ -402,14 +419,14 @@ export function applyTimelineAtTime(t, { scene, camera, dirLight, sets, cast, pr
     const after = t - hitT;
     const neck = after < 0 ? 0.14 : lerp(0.14, 15.0, easeOutCubic(after / 0.11));
     show(cast.hero, 0, 0, -3.0, 0, neck, after < 0 ? "angry_defiant" : "shocked_rich", "idle");
-    show(cast.bully, -1.65, 0, -0.8, Math.PI * 0.85, 0.14, after < 0 ? "smug" : "shocked_o", "idle");
+    show(cast.bully, -1.35, 0, -1.2, Math.PI * 0.85, 0.14, after < 0 ? "smug" : "shocked_o", "idle");
     if (after > 0) {
       sets.mansionInteriorSet.setHatchBurst(after);
       shakeAmp = 0.22;
       shakeElapsed = after;
     }
-    camPos.set(-1.85, 1.45, 2.55);
-    camTarget.set(0.45, 3.85, -3.0);
+    camPos.set(-1.95, 1.45, 3.20);
+    camTarget.set(0.20, 3.45, -3.0);
   } else {
     // Shot 26: Sky Finale Button ("I've never been happier!") - euphoric happy face!
     setName = "none";

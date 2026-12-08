@@ -1,6 +1,6 @@
 # Saved Quality Settings & Production Preferences
 
-These production defaults were locked after `neck_v1` review and should be applied automatically to all future `"In This Town..."` 3D code-rendered videos.
+These production defaults were locked after `neck_v2_2` review and should be applied automatically to all future `"In This Town..."` 3D code-rendered videos on any topic.
 
 ## 1. Video & Rendering Specs
 - **Resolution & Aspect Ratio:** `1080 x 1920` (`9:16` vertical), `30 fps`, deterministic `renderAtTime(t)`.
@@ -20,14 +20,21 @@ These production defaults were locked after `neck_v1` review and should be appli
 
 ## 4. Camera, Pacing & Captions
 - **Comfortable Framing:** Keep close-ups pulled back enough (`FOV 40°–48°`) so hats, hair, raised arms, and full foreground/background subjects aren't cramped or clipped.
-- **Comedic Beats:** Hold ~`0.8s–1.0s` after big visual punchlines (e.g., neck shooting off-frame) before hard-cutting.
-- **Captions:** Word-synced `#FFD82B` bold sans-serif (`~7.8%` of frame width) with thick black outer stroke (`~1.6%` width) and `70ms` pop-in scale (`1.14 -> 1.0`) at `Y = 74%`.
+- **Crowd & Machine Animation:** Animate background crowds (`animateCrowd` subtle idle hops), active machine/prop states (`setShrinkerActive` lever/gears/emissive pulse, spinning rotors, fluttering birds, flying bills), joyful hero hops, and damped impact camera shake (`0.25s`).
+- **Comedic Beats & Flexible Duration:** No strict 57s cap — pace every segment at `sc = 1.00` (unrushed) and hold `0.4s–0.95s` after big visual punchlines and right before climax impact.
+- **Captions:** Word-synced `#FFD82B` bold sans-serif (`~7.8%` of frame width) with thick black outer stroke (`~1.6%` width), `70ms` pop-in scale (`1.14 -> 1.0`) at `Y = 74%`, and non-overlapping consecutive word bounds.
 
-## 5. Narration & Audio (`v2` Locked Settings)
-- **Neural TTS Engine:** Use Microsoft Edge Neural TTS (`Sec-MS-GEC v2`) instead of Windows SAPI for human-like pacing and inflection (`tests/test1/build_tts_neural.py`).
-- **Multi-Voice Differentiation:**
-  - **Narrator / MC:** `en-US-AndrewNeural` (bright youthful energetic register, base `+28Hz` to `+46Hz`, rate `+14%`–`+22%`) with clause-level pauses (`In this town,`, `Say it a lot!`, `Me?`, `I said... NO!`).
-  - **Mayor:** `en-US-ChristopherNeural` (`+2Hz`, rate `+12%`) — authoritative adult, natural pitch (never overly deep).
-  - **Bully:** `en-US-SteffanNeural` (`+0Hz`, rate `+12%`) — tough teen register (never monster-low).
-  - **Classmates:** `en-US-BrianNeural` (`+18Hz`) and `en-US-GuyNeural` (`+16Hz`).
-- **Background Music:** Slice and loudnorm (`I=-16:TP=-2`) the reference track in `assets/` (`In this town roblox background music _128k.mp3`), ducking cleanly under narration (`0.13`, lifting to `0.17` on pauses/montage, dropping to `0.02` right before `"NO!"`), plus beat-locked cartoon SFX.
+## 5. Narration & Audio (`v2.2` Locked Settings)
+- **Neural TTS Engine:** Use Microsoft Edge Neural TTS (`Sec-MS-GEC v2`, pure Python stdlib WebSocket client in `tests/test1/build_tts_neural.py`). Note: `<mstts:express-as>`, `<break>`, and `<emphasis>` tags are rejected by this endpoint; use clean plain text with punctuation.
+- **Narrator / MC Voice Consistency & Calibrated Pitch (`~258 Hz`):**
+  - **Voice & Pitch Lock:** `en-US-GuyNeural` with **strictly locked** SSML `pitch="+30%"` and FFmpeg post-synthesis factor `pf = 1.156` (`asetrate=24000*1.156,aresample=44100,atempo=0.8651`, matching Audacity `-15%` from `v2.1`: `404.587 Hz -> 343.899 Hz`, `258.1 Hz` median F0).
+  - **Same Voice Throughout:** **Never** vary SSML `<prosody pitch>` per sentence across Narrator or MC segments—changing `<prosody pitch>` alters vocal tract timbre and makes lines sound like different speakers.
+  - **Enthusiasm, Intonation & Pauses (Without Pitch Drift):**
+    - Group 2–3 connected clauses per TTS call so the neural model renders natural conversational rises/falls across phrases.
+    - Express excitement via punctuation (`!`, `?!`, `?`, `,`), speech rate (`+12%` to `+26%`), and volume contrast (`-2%` on setups up to `+22%` on punchlines). Write `"No!!"` instead of ALL-CAPS `"NO!"` so TTS never spells out `"N-O"`.
+    - Compress long internal dead-air pauses inside multi-sentence clips (`compress_internal_silences`, `0.10s–0.14s`) and remap word cues (`remap_time`) for millisecond-accurate captions.
+- **Differentiable Side-Character Voices:**
+  - **Mayor:** `en-US-ChristopherNeural` (`pitch="+12%"`, `rate="+14%"`, `pf=1.05`) — authoritative adult baritone, clearly distinct from the `258 Hz` Narrator/MC without sounding muddy-low.
+  - **Bully:** `en-US-SteffanNeural` (`pitch="+14%"`, `rate="+14%"`, `pf=1.06`) — tough antagonist register, clearly distinct from MC.
+  - **Classmates / Side Characters:** `en-US-BrianNeural` (`+18Hz`, `rate="+20%"`, `pf=1.08`) and `en-US-AndrewNeural` (`+24Hz`, `rate="+20%"`, `pf=1.06`).
+- **Background Music & SFX:** Slice and loudnorm (`I=-16:TP=-2`) the reference track in `assets/` (`In this town roblox background music _128k.mp3`), ducking cleanly under narration (`0.13`, lifting to `0.17` on pauses/montage, dropping to `0.02` right before climax impact), plus beat-locked procedural cartoon SFX.

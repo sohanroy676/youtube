@@ -1,7 +1,7 @@
 import argparse, http.server, mimetypes, os, subprocess, sys, threading, urllib.parse
 
 APP_DIR = "/mnt/c/03_Projects/youtube/tests/test1/app"
-OUT_MP4 = "/mnt/c/03_Projects/youtube/tests/test1/neck_v2.mp4"
+OUT_MP4 = "/mnt/c/03_Projects/youtube/tests/test1/neck_v2_2.mp4"
 AUDIO_WAV = "/mnt/c/03_Projects/youtube/tests/test1/audio/mixed_audio.wav"
 FRAMES_DIR = "/mnt/c/03_Projects/youtube/tests/test1/frames"
 PREVIEW_DIR = "/mnt/c/03_Projects/youtube/tests/test1/preview_frames"
@@ -102,21 +102,25 @@ def run_capture(target_dir, query, clean=False):
     if not ok:
         sys.exit(1)
 
-def encode_mp4(fps):
+def encode_mp4(fps, out_mp4=OUT_MP4, duration=None):
     cmd = [
         FFMPEG, "-y",
         "-framerate", str(fps),
         "-i", wsl_to_win(os.path.join(FRAMES_DIR, "frame_%05d.jpg")),
         "-i", wsl_to_win(AUDIO_WAV),
+    ]
+    if duration is not None:
+        cmd.extend(["-t", f"{duration:.3f}"])
+    cmd.extend([
         "-vf", "unsharp=3:3:0.45:3:3:0.0",
         "-c:v", "h264_mf", "-b:v", "8000k", "-pix_fmt", "yuv420p",
         "-c:a", "aac", "-b:a", "192k", "-ar", "44100",
         "-shortest", "-movflags", "+faststart",
-        wsl_to_win(OUT_MP4),
-    ]
+        wsl_to_win(out_mp4),
+    ])
     print("Encoding MP4...", flush=True)
     subprocess.run(cmd, check=True)
-    print("Saved:", OUT_MP4, flush=True)
+    print("Saved:", out_mp4, flush=True)
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
@@ -124,16 +128,19 @@ if __name__ == "__main__":
     ap.add_argument("--fps", type=int, default=30)
     ap.add_argument("--start", type=int, default=0)
     ap.add_argument("--end", type=int, default=None)
+    ap.add_argument("--duration", type=float, default=None)
+    ap.add_argument("--out", type=str, default=OUT_MP4)
     ap.add_argument("--encode-only", action="store_true")
     ap.add_argument("--chunk", type=int, default=350)
     args = ap.parse_args()
     if args.preview:
-        ts = "0.2,1.8,3.2,5.1,6.2,7.5,8.4,10.0,11.5,12.8,14.5,16.2,18.5,20.0,22.2,24.1,26.5,29.0,31.2,33.7,35.4,36.2,38.2,42.3,45.2,46.2,47.5,49.8,53.2,55.85,56.7"
+        ts = "0.2,1.8,3.2,5.1,6.2,7.5,8.4,10.0,11.5,12.8,14.5,16.2,18.5,20.0,22.2,24.4,27.0,29.3,31.2,32.5,36.2,37.8,39.8,44.2,47.0,48.3,49.8,55.0,59.15,60.3"
         run_capture(PREVIEW_DIR, f"render=1&timestamps={ts}", clean=True)
     elif args.encode_only:
-        encode_mp4(args.fps)
+        encode_mp4(args.fps, out_mp4=args.out, duration=args.duration)
     else:
-        total = args.end if args.end is not None else int(round(57.5 * args.fps))
+        dur = args.duration if args.duration is not None else 61.5
+        total = args.end if args.end is not None else int(round(dur * args.fps))
         cur = args.start
         while cur < total:
             end = min(total, cur + args.chunk)
@@ -141,4 +148,4 @@ if __name__ == "__main__":
             run_capture(FRAMES_DIR, f"render=1&fps={args.fps}&start={cur}&end={end}", clean=(cur == 0))
             cur = end
         if args.end is None:
-            encode_mp4(args.fps)
+            encode_mp4(args.fps, out_mp4=args.out, duration=args.duration)

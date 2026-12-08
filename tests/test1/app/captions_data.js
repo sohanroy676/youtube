@@ -1,1023 +1,1023 @@
-export const NO_IMPACT_TIME = 55.7;
+export const NO_IMPACT_TIME = 58.98;
 export const CAPTIONS = [
   {
     "start": 0.04,
-    "end": 0.12,
+    "end": 0.128,
     "text": "In"
   },
   {
-    "start": 0.1,
-    "end": 0.254,
+    "start": 0.128,
+    "end": 0.297,
     "text": "this"
   },
   {
-    "start": 0.254,
-    "end": 0.772,
+    "start": 0.297,
+    "end": 0.699,
     "text": "town"
   },
   {
-    "start": 0.92,
-    "end": 1.0,
+    "start": 0.699,
+    "end": 0.826,
     "text": "your"
   },
   {
-    "start": 0.989,
-    "end": 1.159,
+    "start": 0.826,
+    "end": 1.017,
     "text": "neck"
   },
   {
-    "start": 1.159,
-    "end": 1.434,
+    "start": 1.017,
+    "end": 1.282,
     "text": "grows"
   },
   {
-    "start": 1.434,
-    "end": 1.583,
+    "start": 1.282,
+    "end": 1.472,
     "text": "every"
   },
   {
-    "start": 1.583,
-    "end": 1.773,
+    "start": 1.472,
+    "end": 1.674,
     "text": "time"
   },
   {
-    "start": 1.773,
-    "end": 1.858,
+    "start": 1.674,
+    "end": 1.779,
     "text": "you"
   },
   {
-    "start": 1.858,
-    "end": 2.049,
+    "start": 1.779,
+    "end": 1.96,
     "text": "say"
   },
   {
-    "start": 2.049,
-    "end": 2.469,
+    "start": 1.96,
+    "end": 2.398,
     "text": "NO"
   },
   {
-    "start": 2.64,
-    "end": 2.752,
+    "start": 2.6,
+    "end": 2.757,
     "text": "Say"
   },
   {
-    "start": 2.752,
-    "end": 2.837,
+    "start": 2.757,
+    "end": 2.871,
     "text": "it"
   },
   {
-    "start": 2.837,
-    "end": 3.284,
+    "start": 2.871,
+    "end": 3.3,
     "text": "once"
   },
   {
-    "start": 3.284,
-    "end": 3.364,
+    "start": 3.3,
+    "end": 3.415,
     "text": "a"
   },
   {
-    "start": 3.322,
-    "end": 3.512,
+    "start": 3.415,
+    "end": 3.686,
     "text": "little"
   },
   {
-    "start": 3.512,
-    "end": 3.85,
+    "start": 3.686,
+    "end": 4.154,
     "text": "longer"
   },
   {
-    "start": 3.94,
-    "end": 4.069,
+    "start": 4.154,
+    "end": 4.456,
     "text": "Say"
   },
   {
-    "start": 4.069,
-    "end": 4.155,
+    "start": 4.456,
+    "end": 4.56,
     "text": "it"
   },
   {
-    "start": 4.155,
-    "end": 4.235,
+    "start": 4.56,
+    "end": 4.633,
     "text": "a"
   },
   {
-    "start": 4.198,
-    "end": 4.658,
+    "start": 4.633,
+    "end": 5.05,
     "text": "lot"
   },
   {
     "start": 5.75,
-    "end": 6.027,
+    "end": 6.161,
     "text": "Everyone"
   },
   {
-    "start": 6.027,
-    "end": 6.28,
+    "start": 6.161,
+    "end": 6.428,
     "text": "says"
   },
   {
-    "start": 6.28,
-    "end": 6.663,
+    "start": 6.428,
+    "end": 6.85,
     "text": "no"
   },
   {
-    "start": 6.9,
-    "end": 7.213,
+    "start": 6.95,
+    "end": 7.366,
     "text": "Except"
   },
   {
-    "start": 7.213,
-    "end": 7.556,
+    "start": 7.366,
+    "end": 7.72,
     "text": "me"
   },
   {
-    "start": 7.82,
-    "end": 7.9,
+    "start": 7.8,
+    "end": 7.872,
     "text": "My"
   },
   {
-    "start": 7.888,
-    "end": 8.179,
+    "start": 7.872,
+    "end": 8.208,
     "text": "teacher"
   },
   {
-    "start": 8.179,
-    "end": 8.354,
+    "start": 8.208,
+    "end": 8.421,
     "text": "says"
   },
   {
-    "start": 8.354,
-    "end": 8.499,
+    "start": 8.421,
+    "end": 8.573,
     "text": "no"
   },
   {
-    "start": 8.499,
-    "end": 8.579,
+    "start": 8.573,
+    "end": 8.685,
     "text": "to"
   },
   {
-    "start": 8.577,
-    "end": 8.791,
+    "start": 8.685,
+    "end": 8.929,
     "text": "every"
   },
   {
-    "start": 8.791,
-    "end": 9.159,
+    "start": 8.929,
+    "end": 9.305,
     "text": "bathroom"
   },
   {
-    "start": 9.159,
-    "end": 9.697,
+    "start": 9.305,
+    "end": 9.621,
     "text": "break"
   },
   {
-    "start": 9.697,
-    "end": 9.881,
+    "start": 9.621,
+    "end": 9.804,
     "text": "She"
   },
   {
-    "start": 9.881,
-    "end": 10.085,
+    "start": 9.804,
+    "end": 10.048,
     "text": "ducks"
   },
   {
-    "start": 10.085,
-    "end": 10.192,
+    "start": 10.048,
+    "end": 10.211,
     "text": "through"
   },
   {
-    "start": 10.192,
-    "end": 10.444,
+    "start": 10.211,
+    "end": 10.475,
     "text": "doors"
   },
   {
-    "start": 10.444,
-    "end": 10.72,
+    "start": 10.475,
+    "end": 10.82,
     "text": "now"
   },
   {
-    "start": 10.8,
-    "end": 11.028,
+    "start": 10.9,
+    "end": 11.181,
     "text": "Grandma"
   },
   {
-    "start": 11.028,
-    "end": 11.265,
+    "start": 11.181,
+    "end": 11.405,
     "text": "said"
   },
   {
-    "start": 11.265,
-    "end": 11.373,
+    "start": 11.405,
+    "end": 11.527,
     "text": "no"
   },
   {
-    "start": 11.373,
-    "end": 11.502,
+    "start": 11.527,
+    "end": 11.639,
     "text": "to"
   },
   {
-    "start": 11.502,
-    "end": 11.582,
+    "start": 11.639,
+    "end": 11.7,
     "text": "a"
   },
   {
-    "start": 11.577,
-    "end": 11.814,
+    "start": 11.7,
+    "end": 11.923,
     "text": "phone"
   },
   {
-    "start": 11.814,
-    "end": 12.019,
+    "start": 11.923,
+    "end": 12.147,
     "text": "call"
   },
   {
-    "start": 12.019,
-    "end": 12.648,
+    "start": 12.147,
+    "end": 12.51,
     "text": "once"
   },
   {
-    "start": 12.648,
-    "end": 12.853,
+    "start": 12.51,
+    "end": 12.693,
     "text": "She"
   },
   {
-    "start": 12.853,
-    "end": 13.057,
+    "start": 12.693,
+    "end": 12.957,
     "text": "talks"
   },
   {
-    "start": 13.057,
-    "end": 13.137,
+    "start": 12.957,
+    "end": 13.048,
     "text": "to"
   },
   {
-    "start": 13.122,
-    "end": 13.381,
+    "start": 13.048,
+    "end": 13.312,
     "text": "birds"
   },
   {
-    "start": 13.381,
-    "end": 13.72,
+    "start": 13.312,
+    "end": 13.696,
     "text": "now"
   },
   {
     "start": 13.8,
-    "end": 13.974,
+    "end": 14.013,
     "text": "Mom"
   },
   {
-    "start": 13.974,
-    "end": 14.171,
+    "start": 14.013,
+    "end": 14.243,
     "text": "says"
   },
   {
-    "start": 14.171,
-    "end": 14.314,
+    "start": 14.243,
+    "end": 14.409,
     "text": "no"
   },
   {
-    "start": 14.314,
-    "end": 14.402,
+    "start": 14.409,
+    "end": 14.524,
     "text": "to"
   },
   {
-    "start": 14.402,
-    "end": 14.632,
+    "start": 14.524,
+    "end": 14.795,
     "text": "every"
   },
   {
-    "start": 14.632,
-    "end": 15.536,
+    "start": 14.795,
+    "end": 15.342,
     "text": "sleepover"
   },
   {
-    "start": 15.536,
-    "end": 15.766,
+    "start": 15.342,
+    "end": 15.561,
     "text": "She"
   },
   {
-    "start": 15.766,
-    "end": 15.876,
+    "start": 15.561,
+    "end": 15.717,
     "text": "can"
   },
   {
-    "start": 15.876,
-    "end": 16.04,
+    "start": 15.717,
+    "end": 15.915,
     "text": "see"
   },
   {
-    "start": 16.04,
-    "end": 16.26,
+    "start": 15.915,
+    "end": 16.165,
     "text": "three"
   },
   {
-    "start": 16.26,
-    "end": 16.512,
+    "start": 16.165,
+    "end": 16.446,
     "text": "towns"
   },
   {
-    "start": 16.512,
-    "end": 16.984,
+    "start": 16.446,
+    "end": 16.982,
     "text": "away"
   },
   {
     "start": 17.36,
-    "end": 17.44,
+    "end": 17.42,
     "text": "The"
   },
   {
-    "start": 17.394,
-    "end": 17.646,
+    "start": 17.42,
+    "end": 17.706,
     "text": "mayor"
   },
   {
-    "start": 17.646,
-    "end": 17.854,
+    "start": 17.706,
+    "end": 17.928,
     "text": "says"
   },
   {
-    "start": 17.854,
-    "end": 17.986,
+    "start": 17.928,
+    "end": 18.087,
     "text": "no"
   },
   {
-    "start": 17.986,
-    "end": 18.066,
+    "start": 18.087,
+    "end": 18.193,
     "text": "to"
   },
   {
-    "start": 18.063,
-    "end": 18.791,
+    "start": 18.193,
+    "end": 18.689,
     "text": "everything"
   },
   {
-    "start": 18.791,
-    "end": 18.999,
+    "start": 18.689,
+    "end": 18.911,
     "text": "His"
   },
   {
-    "start": 18.999,
-    "end": 19.197,
+    "start": 18.911,
+    "end": 19.144,
     "text": "head"
   },
   {
-    "start": 19.197,
-    "end": 19.284,
+    "start": 19.144,
+    "end": 19.271,
     "text": "is"
   },
   {
-    "start": 19.284,
-    "end": 19.364,
+    "start": 19.271,
+    "end": 19.356,
     "text": "in"
   },
   {
-    "start": 19.339,
-    "end": 19.419,
+    "start": 19.356,
+    "end": 19.462,
     "text": "the"
   },
   {
-    "start": 19.416,
-    "end": 20.068,
+    "start": 19.462,
+    "end": 20.076,
     "text": "clouds"
   },
   {
     "start": 20.56,
-    "end": 20.915,
+    "end": 21.055,
     "text": "Me?"
   },
   {
-    "start": 21.18,
-    "end": 21.5,
+    "start": 21.25,
+    "end": 21.572,
     "text": "13"
   },
   {
-    "start": 21.5,
-    "end": 21.96,
+    "start": 21.572,
+    "end": 22.005,
     "text": "years"
   },
   {
-    "start": 21.96,
-    "end": 22.125,
+    "start": 22.005,
+    "end": 22.207,
     "text": "not"
   },
   {
-    "start": 22.125,
-    "end": 22.289,
+    "start": 22.207,
+    "end": 22.397,
     "text": "one"
   },
   {
-    "start": 22.289,
-    "end": 22.695,
+    "start": 22.397,
+    "end": 22.833,
     "text": "no"
   },
   {
-    "start": 23.06,
-    "end": 23.14,
+    "start": 23.15,
+    "end": 23.216,
     "text": "Can"
   },
   {
-    "start": 23.124,
-    "end": 23.205,
+    "start": 23.216,
+    "end": 23.299,
     "text": "I"
   },
   {
-    "start": 23.205,
-    "end": 23.476,
+    "start": 23.299,
+    "end": 23.581,
     "text": "copy"
   },
   {
-    "start": 23.476,
-    "end": 23.566,
+    "start": 23.581,
+    "end": 23.674,
     "text": "your"
   },
   {
-    "start": 23.566,
-    "end": 23.95,
+    "start": 23.674,
+    "end": 24.1,
     "text": "homework?"
   },
   {
-    "start": 23.98,
-    "end": 24.38,
+    "start": 24.18,
+    "end": 24.66,
     "text": "Yes!"
   },
   {
-    "start": 24.42,
-    "end": 24.505,
+    "start": 24.75,
+    "end": 24.84,
     "text": "Can"
   },
   {
-    "start": 24.505,
-    "end": 24.585,
+    "start": 24.84,
+    "end": 24.892,
     "text": "I"
   },
   {
-    "start": 24.584,
-    "end": 24.724,
+    "start": 24.892,
+    "end": 25.007,
     "text": "have"
   },
   {
-    "start": 24.724,
-    "end": 24.838,
+    "start": 25.007,
+    "end": 25.09,
     "text": "your"
   },
   {
-    "start": 24.838,
-    "end": 25.24,
+    "start": 25.09,
+    "end": 25.6,
     "text": "fries?"
   },
   {
-    "start": 25.27,
-    "end": 25.68,
+    "start": 25.66,
+    "end": 26.15,
     "text": "Yes!"
   },
   {
-    "start": 25.75,
-    "end": 25.841,
+    "start": 26.25,
+    "end": 26.338,
     "text": "Can"
   },
   {
-    "start": 25.841,
-    "end": 25.953,
+    "start": 26.338,
+    "end": 26.447,
     "text": "you"
   },
   {
-    "start": 25.953,
-    "end": 26.198,
+    "start": 26.447,
+    "end": 26.689,
     "text": "clean"
   },
   {
-    "start": 26.198,
-    "end": 26.278,
+    "start": 26.689,
+    "end": 26.765,
     "text": "the"
   },
   {
-    "start": 26.276,
-    "end": 26.477,
+    "start": 26.765,
+    "end": 26.963,
     "text": "old"
   },
   {
-    "start": 26.477,
-    "end": 27.08,
+    "start": 26.963,
+    "end": 27.582,
     "text": "factory?"
   },
   {
-    "start": 27.14,
-    "end": 27.22,
+    "start": 27.78,
+    "end": 27.854,
     "text": "the"
   },
   {
-    "start": 27.169,
-    "end": 27.399,
+    "start": 27.854,
+    "end": 28.167,
     "text": "mayor"
   },
   {
-    "start": 27.399,
-    "end": 27.909,
+    "start": 28.167,
+    "end": 28.671,
     "text": "said"
   },
   {
-    "start": 28.05,
-    "end": 28.558,
+    "start": 29.0,
+    "end": 29.539,
     "text": "Yes!"
   },
   {
-    "start": 28.65,
-    "end": 28.73,
+    "start": 29.65,
+    "end": 29.751,
     "text": "I"
   },
   {
-    "start": 28.692,
-    "end": 29.231,
+    "start": 29.751,
+    "end": 30.316,
     "text": "said"
   },
   {
-    "start": 29.55,
-    "end": 29.65,
+    "start": 30.72,
+    "end": 30.836,
     "text": "Then"
   },
   {
-    "start": 29.65,
-    "end": 29.8,
+    "start": 30.836,
+    "end": 30.995,
     "text": "one"
   },
   {
-    "start": 29.8,
-    "end": 30.221,
+    "start": 30.995,
+    "end": 31.299,
     "text": "day"
   },
   {
-    "start": 30.221,
-    "end": 30.318,
+    "start": 31.299,
+    "end": 31.416,
     "text": "I"
   },
   {
-    "start": 30.318,
-    "end": 30.469,
+    "start": 31.416,
+    "end": 31.585,
     "text": "got"
   },
   {
-    "start": 30.469,
-    "end": 30.555,
+    "start": 31.585,
+    "end": 31.702,
     "text": "the"
   },
   {
-    "start": 30.555,
-    "end": 30.759,
+    "start": 31.702,
+    "end": 31.967,
     "text": "keys"
   },
   {
-    "start": 30.759,
-    "end": 30.846,
+    "start": 31.967,
+    "end": 32.062,
     "text": "to"
   },
   {
-    "start": 30.846,
-    "end": 30.953,
+    "start": 32.062,
+    "end": 32.178,
     "text": "the"
   },
   {
-    "start": 30.953,
-    "end": 31.158,
+    "start": 32.178,
+    "end": 32.348,
     "text": "old"
   },
   {
-    "start": 31.158,
-    "end": 31.811,
+    "start": 32.348,
+    "end": 32.931,
     "text": "factory"
   },
   {
-    "start": 32.32,
-    "end": 32.535,
+    "start": 33.45,
+    "end": 33.661,
     "text": "And"
   },
   {
-    "start": 32.535,
-    "end": 32.751,
+    "start": 33.661,
+    "end": 33.872,
     "text": "inside"
   },
   {
-    "start": 32.751,
-    "end": 32.966,
+    "start": 33.872,
+    "end": 34.083,
     "text": "I"
   },
   {
-    "start": 32.966,
-    "end": 33.182,
+    "start": 34.083,
+    "end": 34.294,
     "text": "found"
   },
   {
-    "start": 33.182,
-    "end": 33.397,
+    "start": 34.294,
+    "end": 34.505,
     "text": "a"
   },
   {
-    "start": 33.397,
-    "end": 33.613,
+    "start": 34.505,
+    "end": 34.716,
     "text": "neck"
   },
   {
-    "start": 33.613,
-    "end": 33.828,
+    "start": 34.716,
+    "end": 34.927,
     "text": "shrinking"
   },
   {
-    "start": 33.828,
-    "end": 34.18,
+    "start": 34.927,
+    "end": 35.458,
     "text": "machine"
   },
   {
-    "start": 34.25,
-    "end": 34.33,
+    "start": 35.65,
+    "end": 35.817,
     "text": "One"
   },
   {
-    "start": 34.33,
-    "end": 34.88,
+    "start": 35.817,
+    "end": 36.247,
     "text": "shrink"
   },
   {
-    "start": 34.88,
-    "end": 35.074,
+    "start": 36.247,
+    "end": 36.476,
     "text": "back"
   },
   {
-    "start": 35.074,
-    "end": 35.154,
+    "start": 36.476,
+    "end": 36.58,
     "text": "to"
   },
   {
-    "start": 35.139,
-    "end": 35.642,
+    "start": 36.58,
+    "end": 37.109,
     "text": "normal"
   },
   {
-    "start": 35.77,
-    "end": 36.79,
+    "start": 37.4,
+    "end": 38.438,
     "text": "$1,000"
   },
   {
-    "start": 37.4,
-    "end": 37.518,
+    "start": 38.78,
+    "end": 38.909,
     "text": "10"
   },
   {
-    "start": 37.518,
-    "end": 37.701,
+    "start": 38.909,
+    "end": 39.171,
     "text": "minutes"
   },
   {
-    "start": 37.701,
-    "end": 38.135,
+    "start": 39.171,
+    "end": 39.536,
     "text": "later"
   },
   {
-    "start": 38.135,
-    "end": 38.419,
+    "start": 39.536,
+    "end": 39.889,
     "text": "thousands"
   },
   {
-    "start": 38.419,
-    "end": 38.499,
+    "start": 39.889,
+    "end": 40.0,
     "text": "were"
   },
   {
-    "start": 38.486,
-    "end": 38.686,
+    "start": 40.0,
+    "end": 40.211,
     "text": "lined"
   },
   {
-    "start": 38.686,
-    "end": 38.766,
+    "start": 40.211,
+    "end": 40.322,
     "text": "up"
   },
   {
-    "start": 38.761,
-    "end": 39.15,
+    "start": 40.322,
+    "end": 40.88,
     "text": "outside"
   },
   {
-    "start": 39.2,
-    "end": 39.327,
+    "start": 40.96,
+    "end": 41.189,
     "text": "Even"
   },
   {
-    "start": 39.327,
-    "end": 39.407,
+    "start": 41.189,
+    "end": 41.295,
     "text": "the"
   },
   {
-    "start": 39.393,
-    "end": 39.868,
+    "start": 41.295,
+    "end": 41.833,
     "text": "mayor"
   },
   {
-    "start": 40.4,
-    "end": 40.48,
+    "start": 41.98,
+    "end": 42.036,
     "text": "The"
   },
   {
-    "start": 40.457,
-    "end": 40.686,
+    "start": 42.036,
+    "end": 42.272,
     "text": "line"
   },
   {
-    "start": 40.686,
-    "end": 40.811,
+    "start": 42.272,
+    "end": 42.436,
     "text": "went"
   },
   {
-    "start": 40.811,
-    "end": 41.04,
+    "start": 42.436,
+    "end": 42.682,
     "text": "around"
   },
   {
-    "start": 41.04,
-    "end": 41.12,
+    "start": 42.682,
+    "end": 42.764,
     "text": "the"
   },
   {
-    "start": 41.103,
-    "end": 41.322,
+    "start": 42.764,
+    "end": 43.04,
     "text": "block"
   },
   {
-    "start": 41.322,
-    "end": 41.78,
+    "start": 43.04,
+    "end": 43.55,
     "text": "twice"
   },
   {
-    "start": 41.85,
-    "end": 41.93,
+    "start": 43.65,
+    "end": 43.736,
     "text": "I"
   },
   {
-    "start": 41.905,
-    "end": 42.124,
+    "start": 43.736,
+    "end": 43.99,
     "text": "made"
   },
   {
-    "start": 42.124,
-    "end": 42.773,
+    "start": 43.99,
+    "end": 44.529,
     "text": "millions"
   },
   {
-    "start": 43.05,
-    "end": 43.316,
+    "start": 44.529,
+    "end": 44.953,
     "text": "Richest"
   },
   {
-    "start": 43.316,
-    "end": 43.467,
+    "start": 44.953,
+    "end": 45.186,
     "text": "kid"
   },
   {
-    "start": 43.467,
-    "end": 43.547,
+    "start": 45.186,
+    "end": 45.27,
     "text": "in"
   },
   {
-    "start": 43.521,
-    "end": 43.618,
+    "start": 45.27,
+    "end": 45.366,
     "text": "the"
   },
   {
-    "start": 43.618,
-    "end": 44.12,
+    "start": 45.366,
+    "end": 45.895,
     "text": "world"
   },
   {
-    "start": 44.65,
-    "end": 44.73,
+    "start": 46.28,
+    "end": 46.33,
     "text": "I"
   },
   {
-    "start": 44.706,
-    "end": 44.845,
+    "start": 46.33,
+    "end": 46.514,
     "text": "bought"
   },
   {
-    "start": 44.845,
-    "end": 44.925,
+    "start": 46.514,
+    "end": 46.555,
     "text": "a"
   },
   {
-    "start": 44.872,
-    "end": 45.29,
+    "start": 46.555,
+    "end": 47.038,
     "text": "mansion"
   },
   {
-    "start": 45.29,
-    "end": 45.482,
+    "start": 47.038,
+    "end": 47.314,
     "text": "six"
   },
   {
-    "start": 45.482,
-    "end": 45.82,
+    "start": 47.314,
+    "end": 47.82,
     "text": "cars"
   },
   {
-    "start": 45.86,
-    "end": 45.94,
+    "start": 47.92,
+    "end": 47.969,
     "text": "a"
   },
   {
-    "start": 45.91,
-    "end": 46.639,
+    "start": 47.969,
+    "end": 48.789,
     "text": "helicopter"
   },
   {
-    "start": 46.84,
-    "end": 46.92,
+    "start": 49.0,
+    "end": 49.061,
     "text": "a"
   },
   {
-    "start": 46.882,
-    "end": 47.178,
+    "start": 49.061,
+    "end": 49.421,
     "text": "private"
   },
   {
-    "start": 47.178,
-    "end": 47.644,
+    "start": 49.421,
+    "end": 49.948,
     "text": "island"
   },
   {
-    "start": 48.55,
-    "end": 48.644,
+    "start": 50.75,
+    "end": 50.907,
     "text": "Then"
   },
   {
-    "start": 48.644,
-    "end": 48.781,
+    "start": 50.907,
+    "end": 51.079,
     "text": "my"
   },
   {
-    "start": 48.781,
-    "end": 48.983,
+    "start": 51.079,
+    "end": 51.305,
     "text": "old"
   },
   {
-    "start": 48.983,
-    "end": 49.184,
+    "start": 51.305,
+    "end": 51.543,
     "text": "bully"
   },
   {
-    "start": 49.184,
-    "end": 49.481,
+    "start": 51.543,
+    "end": 51.812,
     "text": "showed"
   },
   {
-    "start": 49.481,
-    "end": 49.96,
+    "start": 51.812,
+    "end": 52.08,
     "text": "up"
   },
   {
-    "start": 49.96,
-    "end": 50.32,
+    "start": 52.08,
+    "end": 52.414,
     "text": "Six"
   },
   {
-    "start": 50.32,
-    "end": 50.511,
+    "start": 52.414,
+    "end": 52.651,
     "text": "years"
   },
   {
-    "start": 50.511,
-    "end": 50.591,
+    "start": 52.651,
+    "end": 52.738,
     "text": "of"
   },
   {
-    "start": 50.585,
-    "end": 50.882,
+    "start": 52.738,
+    "end": 53.05,
     "text": "taking"
   },
   {
-    "start": 50.882,
-    "end": 50.977,
+    "start": 53.05,
+    "end": 53.169,
     "text": "my"
   },
   {
-    "start": 50.977,
-    "end": 51.231,
+    "start": 53.169,
+    "end": 53.427,
     "text": "lunch"
   },
   {
-    "start": 51.231,
-    "end": 51.616,
+    "start": 53.427,
+    "end": 53.874,
     "text": "money"
   },
   {
-    "start": 52.1,
-    "end": 52.214,
+    "start": 54.3,
+    "end": 54.411,
     "text": "Can"
   },
   {
-    "start": 52.214,
-    "end": 52.325,
+    "start": 54.411,
+    "end": 54.521,
     "text": "I"
   },
   {
-    "start": 52.325,
-    "end": 52.493,
+    "start": 54.521,
+    "end": 54.685,
     "text": "have"
   },
   {
-    "start": 52.493,
-    "end": 52.671,
+    "start": 54.685,
+    "end": 54.861,
     "text": "all"
   },
   {
-    "start": 52.671,
-    "end": 52.783,
+    "start": 54.861,
+    "end": 54.971,
     "text": "your"
   },
   {
-    "start": 52.783,
-    "end": 53.25,
+    "start": 54.971,
+    "end": 55.429,
     "text": "money?"
   },
   {
-    "start": 53.45,
-    "end": 53.53,
+    "start": 55.7,
+    "end": 55.78,
     "text": "he"
   },
   {
-    "start": 53.496,
-    "end": 53.98,
+    "start": 55.78,
+    "end": 56.325,
     "text": "said"
   },
   {
-    "start": 54.04,
-    "end": 54.12,
+    "start": 56.7,
+    "end": 56.783,
     "text": "And"
   },
   {
-    "start": 54.109,
-    "end": 54.189,
+    "start": 56.783,
+    "end": 56.905,
     "text": "for"
   },
   {
-    "start": 54.189,
-    "end": 54.269,
+    "start": 56.905,
+    "end": 56.987,
     "text": "the"
   },
   {
-    "start": 54.26,
-    "end": 54.541,
+    "start": 56.987,
+    "end": 57.244,
     "text": "first"
   },
   {
-    "start": 54.541,
-    "end": 54.702,
+    "start": 57.244,
+    "end": 57.438,
     "text": "time"
   },
   {
-    "start": 54.702,
-    "end": 54.782,
+    "start": 57.438,
+    "end": 57.51,
     "text": "in"
   },
   {
-    "start": 54.762,
-    "end": 54.873,
+    "start": 57.51,
+    "end": 57.633,
     "text": "my"
   },
   {
-    "start": 54.873,
-    "end": 55.2,
+    "start": 57.633,
+    "end": 58.011,
     "text": "life"
   },
   {
-    "start": 55.25,
-    "end": 55.33,
+    "start": 58.011,
+    "end": 58.083,
     "text": "I"
   },
   {
-    "start": 55.283,
-    "end": 55.62,
+    "start": 58.083,
+    "end": 58.52,
     "text": "said"
   },
   {
-    "start": 55.7,
-    "end": 56.152,
+    "start": 58.98,
+    "end": 59.58,
     "text": "NO!"
   },
   {
-    "start": 56.25,
-    "end": 56.33,
+    "start": 59.68,
+    "end": 59.812,
     "text": "I've"
   },
   {
-    "start": 56.323,
-    "end": 56.528,
+    "start": 59.812,
+    "end": 60.088,
     "text": "never"
   },
   {
-    "start": 56.528,
-    "end": 56.646,
+    "start": 60.088,
+    "end": 60.236,
     "text": "been"
   },
   {
-    "start": 56.646,
-    "end": 57.226,
+    "start": 60.236,
+    "end": 60.833,
     "text": "happier!"
   }
 ];

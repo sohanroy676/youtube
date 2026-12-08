@@ -5,7 +5,7 @@ AUDIO_DIR = "/mnt/c/03_Projects/youtube/tests/test1/audio"
 APP_DIR = "/mnt/c/03_Projects/youtube/tests/test1/app"
 BGM_MP3 = "/mnt/c/03_Projects/youtube/assets/In this town roblox background music _128k.mp3"
 SR = 44100
-TOTAL_DUR = 57.5
+TOTAL_DUR = 61.5
 TOTAL_SAMPLES = int(SR * TOTAL_DUR)
 
 def wsl_to_win(p):
@@ -37,6 +37,44 @@ def trim_silence(samples, sr, thresh=0.012):
     end = min(len(samples), end + pad)
     return samples[start:end], start / sr
 
+def compress_internal_silences(samples, sr, max_pause_s=0.14, thresh=0.012):
+    """Shorten internal silences longer than max_pause_s while returning time-remap intervals."""
+    if max_pause_s <= 0 or max_pause_s >= 5.0:
+        return samples, []
+    keep_n = int(max_pause_s * sr)
+    out = []
+    cuts = []  # list of (orig_cut_end_s, cumulative_removed_s_after)
+    removed_total = 0
+    i = 0
+    n = len(samples)
+    while i < n:
+        if abs(samples[i]) < thresh:
+            j = i
+            while j < n and abs(samples[j]) < thresh:
+                j += 1
+            if j - i > keep_n:
+                half = keep_n // 2
+                out.extend(samples[i:i + half])
+                out.extend(samples[j - half:j])
+                removed_total += (j - i) - (2 * half)
+                cuts.append(((i + half) / sr, removed_total / sr))
+            else:
+                out.extend(samples[i:j])
+            i = j
+        else:
+            out.append(samples[i])
+            i += 1
+    return out, cuts
+
+def remap_time(t_trim, cuts):
+    offset = 0.0
+    for cut_t, cum_rem in cuts:
+        if t_trim >= cut_t:
+            offset = cum_rem
+        else:
+            break
+    return max(0.0, t_trim - offset)
+
 def decode_mp3_to_wav(in_mp3, out_wav, tempo=1.0, eq=True):
     filters = []
     if abs(tempo - 1.0) > 0.01:
@@ -62,13 +100,14 @@ def main():
     tmp_dir = os.path.join(AUDIO_DIR, "tmp")
     os.makedirs(tmp_dir, exist_ok=True)
 
-    no_impact_t = 55.70
+    no_impact_t = 58.98
 
     for seg in manifest:
         raw_wav = os.path.join(tmp_dir, f"{seg['id']}_raw.wav")
         decode_mp3_to_wav(seg["mp3"], raw_wav, tempo=1.0, eq=False)
         raw_s = read_wav(raw_wav)
         trimmed, lead_cut_s = trim_silence(raw_s, SR)
+        trimmed, pause_cuts = compress_internal_silences(trimmed, SR, float(seg.get("maxPause", 0.14)))
 
         trim_wav = os.path.join(tmp_dir, f"{seg['id']}_trim.wav")
         with wave.open(trim_wav, "wb") as w:
@@ -81,10 +120,24 @@ def main():
         if dur_s > slot_s and slot_s > 0.2:
             scale = min(1.45, dur_s / slot_s)
 
+        pf = float(seg.get("pf", 1.0))
+        comp_tempo = max(0.55, min(1.95, scale / pf))
+        af_parts = []
+        if abs(pf - 1.0) > 0.01:
+            af_parts.append(f"asetrate={int(SR * pf)}")
+            af_parts.append(f"aresample={SR}")
+        if abs(comp_tempo - 1.0) > 0.01:
+            af_parts.append(f"atempo={comp_tempo:.4f}")
+        af_parts.extend([
+            "highpass=f=85",
+            "treble=g=1.5:f=3500",
+            "acompressor=threshold=-16dB:ratio=2.5:attack=5:release=60",
+        ])
+
         final_wav = os.path.join(tmp_dir, f"{seg['id']}_final.wav")
         cmd = [
             FFMPEG, "-y", "-i", wsl_to_win(trim_wav),
-            "-af", (f"atempo={scale:.4f}," if scale > 1.01 else "") + "highpass=f=85,treble=g=2.0:f=3500,acompressor=threshold=-16dB:ratio=2.5:attack=5:release=60",
+            "-af", ",".join(af_parts),
             "-ar", str(SR), "-ac", "1", wsl_to_win(final_wav),
         ]
         subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
@@ -107,12 +160,12 @@ def main():
 
         if display_words:
             if len(cues) == len(display_words):
-                word_times = [max(0.0, (c["t"] - lead_cut_s) / scale) for c in cues]
+                word_times = [remap_time(max(0.0, c["t"] - lead_cut_s), pause_cuts) / scale for c in cues]
             elif seg["id"] == "s15":
                 word_times = [0.02]
             else:
-                t0 = max(0.0, (cues[0]["t"] - lead_cut_s) / scale) if cues else 0.0
-                t1 = max(t0 + 0.12, (cues[-1]["t"] - lead_cut_s) / scale) if cues else actual_dur * 0.85
+                t0 = remap_time(max(0.0, cues[0]["t"] - lead_cut_s), pause_cuts) / scale if cues else 0.0
+                t1 = max(t0 + 0.12, remap_time(max(0.0, cues[-1]["t"] - lead_cut_s), pause_cuts) / scale) if cues else actual_dur * 0.85
                 n = len(display_words)
                 word_times = [t0 + (t1 - t0) * (i / max(1, n - 1)) for i in range(n)]
 
@@ -126,7 +179,7 @@ def main():
                     no_impact_t = round(w_start, 3)
                 captions.append({
                     "start": round(w_start, 3),
-                    "end": round(max(w_start + 0.08, w_end), 3),
+                    "end": round(w_end, 3) if i + 1 < len(display_words) else round(max(w_start + 0.08, w_end), 3),
                     "text": wtxt,
                 })
 
@@ -205,15 +258,15 @@ def main():
     add_sfx(4.55, gen_slide(360, 1480, 0.32), 0.42)
     add_sfx(12.60, gen_chirp(0.18), 0.30)
     add_sfx(12.88, gen_chirp(0.18), 0.30)
-    add_sfx(21.65, gen_slide(420, 880, 0.16), 0.25)
-    add_sfx(31.20, gen_chime([2400, 3200], 0.28), 0.35)
-    add_sfx(34.80, gen_slide(1200, 260, 0.32), 0.40)
-    add_sfx(36.00, gen_chime([1568, 2093, 2637], 0.5), 0.38)
-    add_sfx(42.00, gen_chime([523.25, 659.25, 783.99, 1046.5], 0.9), 0.30)
-    add_sfx(48.80, gen_thud(0.28), 0.48)
+    add_sfx(22.25, gen_slide(420, 880, 0.16), 0.25)
+    add_sfx(32.35, gen_chime([2400, 3200], 0.28), 0.35)
+    add_sfx(36.15, gen_slide(1200, 260, 0.32), 0.40)
+    add_sfx(37.55, gen_chime([1568, 2093, 2637], 0.5), 0.38)
+    add_sfx(43.80, gen_chime([523.25, 659.25, 783.99, 1046.5], 0.9), 0.30)
+    add_sfx(51.15, gen_thud(0.28), 0.48)
     add_sfx(no_impact_t, gen_boom_crash(0.75), 0.68)
     add_sfx(no_impact_t + 0.02, gen_slide(320, 1750, 0.25), 0.42)
-    add_sfx(56.30, gen_chime([587.33, 739.99, 880.0, 1174.66], 0.75), 0.34)
+    add_sfx(59.75, gen_chime([587.33, 739.99, 880.0, 1174.66], 0.75), 0.34)
 
     # Mix Voice + Real BGM (ducked cleanly, drops right before NO!) + SFX
     out_wav = os.path.join(AUDIO_DIR, "mixed_audio.wav")
@@ -221,9 +274,9 @@ def main():
     for i in range(TOTAL_SAMPLES):
         t = i / SR
         bgm_duck = 0.13
-        if 4.75 <= t <= 5.75 or (41.85 <= t <= 48.55):
+        if 4.75 <= t <= 5.75 or (43.65 <= t <= 50.65):
             bgm_duck = 0.17
-        elif no_impact_t - 0.45 <= t <= no_impact_t:
+        elif no_impact_t - 0.50 <= t <= no_impact_t:
             bgm_duck = 0.02
         v = voice_buf[i]
         s = sfx_buf[i]

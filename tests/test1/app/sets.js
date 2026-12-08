@@ -435,7 +435,15 @@ function buildTownSet() {
   }
   g.add(crowdGroup);
 
-  return { root: g, crowdGroup };
+  return {
+    root: g,
+    crowdGroup,
+    animateCrowd(t) {
+      crowdGroup.children.forEach((c, idx) => {
+        c.position.y = 0.14 + Math.abs(Math.sin(t * 3.2 + idx * 0.45)) * 0.045;
+      });
+    },
+  };
 }
 
 function buildClassroomSet() {
@@ -697,10 +705,12 @@ function buildFactoryInteriorSet() {
   const lever = new THREE.Mesh(new THREE.SphereGeometry(0.24, 12, 10), mat("#e53935"));
   lever.position.set(-1.5, 1.9, 0.5);
   shrinker.add(lever);
+  const coils = [];
   for (let i = 0; i < 4; i++) {
     const coil = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.22, 12), mat("#fdd835"));
     coil.position.set(1.62, 1.1 + i * 0.32, 0.2);
     shrinker.add(coil);
+    coils.push(coil);
   }
   shrinker.position.set(0, 0, -2.5);
   g.add(shrinker);
@@ -755,6 +765,15 @@ function buildFactoryInteriorSet() {
   return {
     root: g,
     cashGroup,
+    setShrinkerActive(t, power) {
+      lever.position.y = power > 0 ? 1.45 : 1.9;
+      tubeMat.opacity = 0.48 + power * (0.28 + Math.sin(t * 28) * 0.10);
+      tubeMat.emissive.setHex(power > 0 ? 0x00e5ff : 0x000000);
+      tubeMat.emissiveIntensity = power * 0.55;
+      coils.forEach((c, idx) => {
+        c.rotation.y = power > 0 ? t * (8 + idx * 2) : 0;
+      });
+    },
     animateBills(t) {
       for (const b of bills) {
         const u = b.userData;

@@ -180,7 +180,7 @@ def ws_recv_frames(sock, rest):
         if op == 8: break
         yield op, payload
 
-def synth_neural(text, out_mp3, voice, rate, pitch):
+def synth_neural(text, out_mp3, voice, rate, pitch, volume="+0%"):
     gec = gen_sec_ms_gec_v2()
     conn_id = uuid.uuid4().hex
     path = f"/consumer/speech/synthesize/readaloud/edge/v1?TrustedClientToken={TRUSTED_TOKEN}&Sec-MS-GEC={gec}&Sec-MS-GEC-Version={SEC_MS_GEC_VERSION}&ConnectionId={conn_id}"
@@ -188,7 +188,7 @@ def synth_neural(text, out_mp3, voice, rate, pitch):
     cfg = json.dumps({"context":{"synthesis":{"audio":{"metadataoptions":{"sentenceBoundaryEnabled":"false","wordBoundaryEnabled":"true"},"outputFormat":"audio-24khz-48kbitrate-mono-mp3"}}}})
     ws_send_text(sock, f"Content-Type:application/json; charset=utf-8\r\nPath:speech.config\r\n\r\n{cfg}")
     req_id = uuid.uuid4().hex
-    ssml = f"<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='en-US'><voice name='{voice}'><prosody pitch='{pitch}' rate='{rate}'>{text}</prosody></voice></speak>"
+    ssml = f"<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='en-US'><voice name='{voice}'><prosody pitch='{pitch}' rate='{rate}' volume='{volume}'>{text}</prosody></voice></speak>"
     ws_send_text(sock, f"X-RequestId:{req_id}\r\nContent-Type:application/ssml+xml\r\nPath:ssml\r\n\r\n{ssml}")
     audio = bytearray(); words = []
     for op, payload in ws_recv_frames(sock, rest):
@@ -208,51 +208,45 @@ def synth_neural(text, out_mp3, voice, rate, pitch):
     with open(out_mp3, "wb") as f: f.write(audio)
     return words
 
-# Expressive high-energy storytelling voice map matching ref1.mp3 & ref4.mp3!
-# MC: en-US-AndrewNeural pitched UP (+28Hz..+42Hz) for bright youthful high-energy delivery
-# Mayor: en-US-ChristopherNeural (-5Hz) — distinct authoritative adult, NOT overly low
-# Bully: en-US-SteffanNeural (-7Hz) — distinct tough teenager, NOT monster-low
-# Friends: en-US-BrianNeural (+18Hz) & en-US-AnaNeural (+8Hz)
+# v2.2 Full-Story (~61.5s) Consistent-Voice Enthusiastic Profile:
+# Narrator & MC: STRICTLY LOCKED en-US-GuyNeural, pitch="+30%", pf=1.156 (~258 Hz)
+# Other Characters (distinct & natural): Classmates (Brian/Andrew), Mayor (Christopher +12% @ 1.05x), Bully (Steffan +14% @ 1.06x)
 SEGMENTS = [
-    {"id":"s01a","start":0.04,"maxEnd":0.82,"voice":"en-US-AndrewNeural","pitch":"+32Hz","rate":"+14%","text":"In this town,","display":["In","this","town"]},
-    {"id":"s01b","start":0.92,"maxEnd":2.56,"voice":"en-US-AndrewNeural","pitch":"+34Hz","rate":"+18%","text":"your neck grows every time you say no!","display":["your","neck","grows","every","time","you","say","NO"]},
-    {"id":"s02a","start":2.64,"maxEnd":3.85,"voice":"en-US-AndrewNeural","pitch":"+28Hz","rate":"+18%","text":"Say it once, a little longer.","display":["Say","it","once","a","little","longer"]},
-    {"id":"s02b","start":3.94,"maxEnd":4.88,"voice":"en-US-AndrewNeural","pitch":"+34Hz","rate":"+16%","text":"Say it a lot!","display":["Say","it","a","lot"]},
-    {"id":"s03a","start":5.75,"maxEnd":6.82,"voice":"en-US-AndrewNeural","pitch":"+26Hz","rate":"+14%","text":"Everyone says no.","display":["Everyone","says","no"]},
-    {"id":"s03b","start":6.90,"maxEnd":7.74,"voice":"en-US-AndrewNeural","pitch":"+34Hz","rate":"+10%","text":"Except me!","display":["Except","me"]},
-    {"id":"s04","start":7.82,"maxEnd":10.72,"voice":"en-US-AndrewNeural","pitch":"+28Hz","rate":"+16%","text":"My teacher says no to every bathroom break. She ducks through doors now!","display":["My","teacher","says","no","to","every","bathroom","break","She","ducks","through","doors","now"]},
-    {"id":"s05","start":10.80,"maxEnd":13.72,"voice":"en-US-AndrewNeural","pitch":"+28Hz","rate":"+16%","text":"Grandma said no to a phone call once. She talks to birds now!","display":["Grandma","said","no","to","a","phone","call","once","She","talks","to","birds","now"]},
-    {"id":"s06","start":13.80,"maxEnd":17.28,"voice":"en-US-AndrewNeural","pitch":"+28Hz","rate":"+14%","text":"Mom says no to every sleepover. She can see three towns away!","display":["Mom","says","no","to","every","sleepover","She","can","see","three","towns","away"]},
-    {"id":"s07","start":17.36,"maxEnd":20.48,"voice":"en-US-AndrewNeural","pitch":"+28Hz","rate":"+14%","text":"The mayor says no to everything. His head is in the clouds!","display":["The","mayor","says","no","to","everything","His","head","is","in","the","clouds"]},
-    {"id":"s08a","start":20.56,"maxEnd":21.12,"voice":"en-US-AndrewNeural","pitch":"+34Hz","rate":"+10%","text":"Me?","display":["Me?"]},
-    {"id":"s08b","start":21.18,"maxEnd":22.98,"voice":"en-US-AndrewNeural","pitch":"+30Hz","rate":"+14%","text":"Thirteen years, not one no!","display":["13","years","not","one","no"]},
-    {"id":"s09a","start":23.06,"maxEnd":23.95,"voice":"en-US-BrianNeural","pitch":"+18Hz","rate":"+22%","text":"Can I copy your homework?","display":["Can","I","copy","your","homework?"]},
-    {"id":"s09b","start":23.98,"maxEnd":24.38,"voice":"en-US-AndrewNeural","pitch":"+38Hz","rate":"+14%","text":"Yes!","display":["Yes!"]},
-    {"id":"s09c","start":24.42,"maxEnd":25.24,"voice":"en-US-GuyNeural","pitch":"+16Hz","rate":"+22%","text":"Can I have your fries?","display":["Can","I","have","your","fries?"]},
-    {"id":"s09d","start":25.27,"maxEnd":25.68,"voice":"en-US-AndrewNeural","pitch":"+40Hz","rate":"+14%","text":"Yes!","display":["Yes!"]},
-    {"id":"s10a","start":25.75,"maxEnd":27.08,"voice":"en-US-ChristopherNeural","pitch":"+2Hz","rate":"+12%","text":"Can you clean the old factory?","display":["Can","you","clean","the","old","factory?"]},
-    {"id":"s10b","start":27.14,"maxEnd":27.94,"voice":"en-US-AndrewNeural","pitch":"+26Hz","rate":"+14%","text":"the mayor said.","display":["the","mayor","said"]},
-    {"id":"s11a","start":28.05,"maxEnd":28.60,"voice":"en-US-AndrewNeural","pitch":"+38Hz","rate":"+12%","text":"Yes!","display":["Yes!"]},
-    {"id":"s11b","start":28.65,"maxEnd":29.45,"voice":"en-US-AndrewNeural","pitch":"+28Hz","rate":"+12%","text":"I said.","display":["I","said"]},
-    {"id":"s12","start":29.55,"maxEnd":32.25,"voice":"en-US-AndrewNeural","pitch":"+28Hz","rate":"+16%","text":"Then one day, I got the keys to the old factory!","display":["Then","one","day","I","got","the","keys","to","the","old","factory"]},
-    {"id":"s13","start":32.32,"maxEnd":34.18,"voice":"en-US-AndrewNeural","pitch":"+30Hz","rate":"+16%","text":"And inside, I found a neck-shrinking machine!","display":["And","inside","I","found","a","neck","shrinking","machine"]},
-    {"id":"s14","start":34.25,"maxEnd":35.65,"voice":"en-US-AndrewNeural","pitch":"+28Hz","rate":"+16%","text":"One shrink, back to normal:","display":["One","shrink","back","to","normal"]},
-    {"id":"s15","start":35.75,"maxEnd":37.25,"voice":"en-US-AndrewNeural","pitch":"+36Hz","rate":"+10%","text":"a thousand dollars!","display":["$1,000"]},
-    {"id":"s16","start":37.40,"maxEnd":39.15,"voice":"en-US-AndrewNeural","pitch":"+30Hz","rate":"+22%","text":"Ten minutes later, thousands were lined up outside!","display":["10","minutes","later","thousands","were","lined","up","outside"]},
-    {"id":"s17","start":39.20,"maxEnd":40.35,"voice":"en-US-AndrewNeural","pitch":"+32Hz","rate":"+14%","text":"Even the mayor!","display":["Even","the","mayor"]},
-    {"id":"s18","start":40.40,"maxEnd":41.78,"voice":"en-US-AndrewNeural","pitch":"+30Hz","rate":"+20%","text":"The line went around the block twice!","display":["The","line","went","around","the","block","twice"]},
-    {"id":"s19a","start":41.85,"maxEnd":42.98,"voice":"en-US-AndrewNeural","pitch":"+40Hz","rate":"+14%","text":"I made millions!","display":["I","made","millions"]},
-    {"id":"s19b","start":43.05,"maxEnd":44.55,"voice":"en-US-AndrewNeural","pitch":"+38Hz","rate":"+16%","text":"Richest kid in the world!","display":["Richest","kid","in","the","world"]},
-    {"id":"s20","start":44.65,"maxEnd":45.82,"voice":"en-US-AndrewNeural","pitch":"+32Hz","rate":"+22%","text":"I bought a mansion, six cars,","display":["I","bought","a","mansion","six","cars"]},
-    {"id":"s21","start":45.86,"maxEnd":46.78,"voice":"en-US-AndrewNeural","pitch":"+34Hz","rate":"+16%","text":"a helicopter,","display":["a","helicopter"]},
-    {"id":"s22","start":46.84,"maxEnd":48.45,"voice":"en-US-AndrewNeural","pitch":"+36Hz","rate":"+14%","text":"a private island!","display":["a","private","island"]},
-    {"id":"s23","start":48.55,"maxEnd":52.05,"voice":"en-US-AndrewNeural","pitch":"+24Hz","rate":"+18%","text":"Then my old bully showed up. Six years of taking my lunch money.","display":["Then","my","old","bully","showed","up","Six","years","of","taking","my","lunch","money"]},
-    {"id":"s24a","start":52.10,"maxEnd":53.40,"voice":"en-US-SteffanNeural","pitch":"+0Hz","rate":"+12%","text":"Can I have all your money?","display":["Can","I","have","all","your","money?"]},
-    {"id":"s24b","start":53.45,"maxEnd":53.98,"voice":"en-US-AndrewNeural","pitch":"+26Hz","rate":"+18%","text":"he said.","display":["he","said"]},
-    {"id":"s25a","start":54.04,"maxEnd":55.20,"voice":"en-US-AndrewNeural","pitch":"+26Hz","rate":"+20%","text":"And for the first time in my life,","display":["And","for","the","first","time","in","my","life"]},
-    {"id":"s25b","start":55.25,"maxEnd":55.62,"voice":"en-US-AndrewNeural","pitch":"+30Hz","rate":"+16%","text":"I said","display":["I","said"]},
-    {"id":"s25c","start":55.70,"maxEnd":56.18,"voice":"en-US-AndrewNeural","pitch":"+46Hz","rate":"+4%","text":"NO!","display":["NO!"]},
-    {"id":"s26","start":56.25,"maxEnd":57.40,"voice":"en-US-AndrewNeural","pitch":"+42Hz","rate":"+16%","text":"I've never been happier!","display":["I've","never","been","happier!"]},
+    {"id":"s01","start":0.04,"maxEnd":2.54,"maxPause":0.12,"voice":"en-US-GuyNeural","pitch":"+30%","rate":"+18%","vol":"+6%","pf":1.156,"text":"In this town, your neck grows every time you say no!","display":["In","this","town","your","neck","grows","every","time","you","say","NO"]},
+    {"id":"s02","start":2.60,"maxEnd":5.05,"maxPause":0.14,"voice":"en-US-GuyNeural","pitch":"+30%","rate":"+20%","vol":"+14%","pf":1.156,"text":"Say it once? A little longer! Say it a LOT!","display":["Say","it","once","a","little","longer","Say","it","a","lot"]},
+    {"id":"s03a","start":5.75,"maxEnd":6.85,"maxPause":0.14,"voice":"en-US-GuyNeural","pitch":"+30%","rate":"+12%","vol":"-2%","pf":1.156,"text":"Everyone says no.","display":["Everyone","says","no"]},
+    {"id":"s03b","start":6.95,"maxEnd":7.72,"maxPause":0.12,"voice":"en-US-GuyNeural","pitch":"+30%","rate":"+18%","vol":"+18%","pf":1.156,"text":"Except me!","display":["Except","me"]},
+    {"id":"s04","start":7.80,"maxEnd":10.82,"maxPause":0.11,"voice":"en-US-GuyNeural","pitch":"+30%","rate":"+23%","vol":"+14%","pf":1.156,"text":"My teacher says no to every bathroom break! She ducks through doors now!","display":["My","teacher","says","no","to","every","bathroom","break","She","ducks","through","doors","now"]},
+    {"id":"s05","start":10.90,"maxEnd":13.72,"maxPause":0.11,"voice":"en-US-GuyNeural","pitch":"+30%","rate":"+23%","vol":"+14%","pf":1.156,"text":"Grandma said no to a phone call once! She talks to birds now?!","display":["Grandma","said","no","to","a","phone","call","once","She","talks","to","birds","now"]},
+    {"id":"s06","start":13.80,"maxEnd":17.25,"maxPause":0.12,"voice":"en-US-GuyNeural","pitch":"+30%","rate":"+20%","vol":"+14%","pf":1.156,"text":"Mom says no to every sleepover! She can see three towns away!","display":["Mom","says","no","to","every","sleepover","She","can","see","three","towns","away"]},
+    {"id":"s07","start":17.36,"maxEnd":20.48,"maxPause":0.12,"voice":"en-US-GuyNeural","pitch":"+30%","rate":"+18%","vol":"+12%","pf":1.156,"text":"The mayor says no to everything! His head is in the clouds!","display":["The","mayor","says","no","to","everything","His","head","is","in","the","clouds"]},
+    {"id":"s08a","start":20.56,"maxEnd":21.15,"maxPause":0.12,"voice":"en-US-GuyNeural","pitch":"+30%","rate":"+10%","vol":"+14%","pf":1.156,"text":"Me?","display":["Me?"]},
+    {"id":"s08b","start":21.25,"maxEnd":23.02,"maxPause":0.14,"voice":"en-US-GuyNeural","pitch":"+30%","rate":"+18%","vol":"+14%","pf":1.156,"text":"Thirteen years, not one no!","display":["13","years","not","one","no"]},
+    {"id":"s09a","start":23.15,"maxEnd":24.10,"maxPause":0.12,"voice":"en-US-BrianNeural","pitch":"+18Hz","rate":"+20%","vol":"+4%","pf":1.08,"text":"Can I copy your homework?","display":["Can","I","copy","your","homework?"]},
+    {"id":"s09b","start":24.18,"maxEnd":24.66,"maxPause":0.12,"voice":"en-US-GuyNeural","pitch":"+30%","rate":"+18%","vol":"+16%","pf":1.156,"text":"Yes!","display":["Yes!"]},
+    {"id":"s09c","start":24.75,"maxEnd":25.60,"maxPause":0.12,"voice":"en-US-AndrewNeural","pitch":"+24Hz","rate":"+20%","vol":"+4%","pf":1.06,"text":"Can I have your fries?","display":["Can","I","have","your","fries?"]},
+    {"id":"s09d","start":25.66,"maxEnd":26.15,"maxPause":0.12,"voice":"en-US-GuyNeural","pitch":"+30%","rate":"+18%","vol":"+16%","pf":1.156,"text":"Yes!","display":["Yes!"]},
+    {"id":"s10a","start":26.25,"maxEnd":27.62,"maxPause":0.12,"voice":"en-US-ChristopherNeural","pitch":"+12%","rate":"+14%","vol":"+8%","pf":1.05,"text":"Can you clean the old factory?","display":["Can","you","clean","the","old","factory?"]},
+    {"id":"s10b","start":27.78,"maxEnd":28.68,"maxPause":0.12,"voice":"en-US-GuyNeural","pitch":"+30%","rate":"+16%","vol":"+0%","pf":1.156,"text":"the mayor said.","display":["the","mayor","said"]},
+    {"id":"s11a","start":29.00,"maxEnd":29.55,"maxPause":0.12,"voice":"en-US-GuyNeural","pitch":"+30%","rate":"+16%","vol":"+18%","pf":1.156,"text":"Yes!","display":["Yes!"]},
+    {"id":"s11b","start":29.65,"maxEnd":30.40,"maxPause":0.12,"voice":"en-US-GuyNeural","pitch":"+30%","rate":"+16%","vol":"+2%","pf":1.156,"text":"I said.","display":["I","said"]},
+    {"id":"s12","start":30.72,"maxEnd":33.30,"maxPause":0.12,"voice":"en-US-GuyNeural","pitch":"+30%","rate":"+18%","vol":"+12%","pf":1.156,"text":"Then one day, I got the keys to the old factory!","display":["Then","one","day","I","got","the","keys","to","the","old","factory"]},
+    {"id":"s13","start":33.45,"maxEnd":35.55,"maxPause":0.12,"voice":"en-US-GuyNeural","pitch":"+30%","rate":"+22%","vol":"+14%","pf":1.156,"text":"And inside, I found a neck-shrinking machine!","display":["And","inside","I","found","a","neck","shrinking","machine"]},
+    {"id":"s14","start":35.65,"maxEnd":37.18,"maxPause":0.12,"voice":"en-US-GuyNeural","pitch":"+30%","rate":"+20%","vol":"+10%","pf":1.156,"text":"One shrink, back to normal?","display":["One","shrink","back","to","normal"]},
+    {"id":"s15","start":37.38,"maxEnd":38.60,"maxPause":0.12,"voice":"en-US-GuyNeural","pitch":"+30%","rate":"+16%","vol":"+18%","pf":1.156,"text":"A thousand dollars!","display":["$1,000"]},
+    {"id":"s16","start":38.78,"maxEnd":40.88,"maxPause":0.12,"voice":"en-US-GuyNeural","pitch":"+30%","rate":"+24%","vol":"+14%","pf":1.156,"text":"Ten minutes later, thousands were lined up outside!","display":["10","minutes","later","thousands","were","lined","up","outside"]},
+    {"id":"s17","start":40.96,"maxEnd":41.90,"maxPause":0.12,"voice":"en-US-GuyNeural","pitch":"+30%","rate":"+18%","vol":"+16%","pf":1.156,"text":"Even the mayor!","display":["Even","the","mayor"]},
+    {"id":"s18","start":41.98,"maxEnd":43.55,"maxPause":0.12,"voice":"en-US-GuyNeural","pitch":"+30%","rate":"+22%","vol":"+14%","pf":1.156,"text":"The line went around the block twice!","display":["The","line","went","around","the","block","twice"]},
+    {"id":"s19","start":43.65,"maxEnd":46.15,"maxPause":0.14,"voice":"en-US-GuyNeural","pitch":"+30%","rate":"+18%","vol":"+18%","pf":1.156,"text":"I made millions! Richest kid in the world!","display":["I","made","millions","Richest","kid","in","the","world"]},
+    {"id":"s20","start":46.28,"maxEnd":47.82,"maxPause":0.12,"voice":"en-US-GuyNeural","pitch":"+30%","rate":"+22%","vol":"+14%","pf":1.156,"text":"I bought a mansion, six cars,","display":["I","bought","a","mansion","six","cars"]},
+    {"id":"s21","start":47.92,"maxEnd":48.88,"maxPause":0.12,"voice":"en-US-GuyNeural","pitch":"+30%","rate":"+20%","vol":"+14%","pf":1.156,"text":"a helicopter,","display":["a","helicopter"]},
+    {"id":"s22","start":49.00,"maxEnd":50.45,"maxPause":0.12,"voice":"en-US-GuyNeural","pitch":"+30%","rate":"+18%","vol":"+18%","pf":1.156,"text":"a private island!","display":["a","private","island"]},
+    {"id":"s23","start":50.75,"maxEnd":54.05,"maxPause":0.16,"voice":"en-US-GuyNeural","pitch":"+30%","rate":"+16%","vol":"+4%","pf":1.156,"text":"Then my old bully showed up. Six years of taking my lunch money.","display":["Then","my","old","bully","showed","up","Six","years","of","taking","my","lunch","money"]},
+    {"id":"s24a","start":54.30,"maxEnd":55.55,"maxPause":0.12,"voice":"en-US-SteffanNeural","pitch":"+14%","rate":"+14%","vol":"+10%","pf":1.06,"text":"Can I have all your money?","display":["Can","I","have","all","your","money?"]},
+    {"id":"s24b","start":55.70,"maxEnd":56.35,"maxPause":0.12,"voice":"en-US-GuyNeural","pitch":"+30%","rate":"+16%","vol":"+0%","pf":1.156,"text":"he said.","display":["he","said"]},
+    {"id":"s25a","start":56.70,"maxEnd":58.52,"maxPause":0.10,"voice":"en-US-GuyNeural","pitch":"+30%","rate":"+22%","vol":"+8%","pf":1.156,"text":"And for the first time in my life, I said","display":["And","for","the","first","time","in","my","life","I","said"]},
+    {"id":"s25c","start":58.98,"maxEnd":59.58,"maxPause":0.12,"voice":"en-US-GuyNeural","pitch":"+30%","rate":"+0%","vol":"+22%","pf":1.156,"text":"No!!","display":["NO!"]},
+    {"id":"s26","start":59.68,"maxEnd":61.10,"maxPause":0.12,"voice":"en-US-GuyNeural","pitch":"+30%","rate":"+18%","vol":"+18%","pf":1.156,"text":"I've never been happier!","display":["I've","never","been","happier!"]},
 ]
 
 def main():
@@ -261,11 +255,13 @@ def main():
     manifest = []
     for seg in SEGMENTS:
         mp3_path = os.path.join(out_dir, f"{seg['id']}.mp3")
-        cues = synth_neural(seg["text"], mp3_path, seg["voice"], seg["rate"], seg["pitch"])
+        cues = synth_neural(seg["text"], mp3_path, seg["voice"], seg["rate"], seg["pitch"], seg.get("vol", "+0%"))
         manifest.append({
             "id": seg["id"],
             "start": seg["start"],
             "maxEnd": seg["maxEnd"],
+            "maxPause": seg.get("maxPause", 0.14),
+            "pf": seg.get("pf", 1.0),
             "mp3": mp3_path,
             "text": seg["text"],
             "display": seg["display"],

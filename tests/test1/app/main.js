@@ -4,7 +4,7 @@ import { createSets } from "./sets.js";
 import { applyTimelineAtTime } from "./timeline.js";
 import { drawCaptionHUD } from "./captions.js";
 
-const DURATION = 57.5;
+const DURATION = 61.5;
 const WIDTH = 1080;
 const HEIGHT = 1920;
 
